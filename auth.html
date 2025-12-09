@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auth | Login / Sign Up</title>
+  <style>
+    /* Reset and Box Sizing */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Body/Background Styling */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      /* 🌟 ADDED BACKGROUND IMAGE HERE 🌟 */
+      background: url('public/carbon.jpg') center center fixed; /* Set the image */
+      background-size: cover; /* Ensure it covers the whole screen */
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      /* Optional: Darken background slightly to help content stand out */
+      background-color: #333; 
+    }
+
+    /* Main Container */
+    .container {
+      background: rgba(255, 255, 255, 0.95); /* Slightly transparent white for a modern look */
+      border-radius: 20px;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4); /* Enhanced shadow */
+      width: 100%;
+      max-width: 450px; /* Slightly wider container */
+      overflow: hidden;
+      backdrop-filter: blur(5px); /* Add a subtle blur for depth */
+      -webkit-backdrop-filter: blur(5px);
+    }
+
+    /* Toggle Buttons */
+    .toggle-container {
+      display: flex;
+      background: #e9ecef; /* Lighter background for toggle area */
+      border-bottom: 1px solid #dee2e6;
+    }
+
+    .toggle-btn {
+      flex: 1;
+      padding: 20px; /* Increased padding */
+      border: none;
+      background: transparent;
+      font-size: 17px;
+      font-weight: 700; /* Bolder text */
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: #495057;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .toggle-btn.active {
+      background: white;
+      color: #4c66ff; /* Slightly modified gradient color */
+      border-bottom: 4px solid #4c66ff; /* Thicker border */
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+    
+    .toggle-btn:hover:not(.active) {
+        background: #f1f3f5;
+    }
+
+    /* Form Container */
+    .form-container {
+      padding: 40px;
+    }
+
+    /* Form Wrapper and Animation */
+    .form-wrapper {
+      display: none;
+    }
+
+    .form-wrapper.active {
+      display: block;
+      animation: fadeIn 0.5s ease-out; /* Slower and smoother animation */
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Headings */
+    h2 {
+      margin-bottom: 30px;
+      color: #1a1a1a;
+      font-size: 30px;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    /* Form Group */
+    .form-group {
+      margin-bottom: 25px; /* More space between groups */
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #343a40;
+      font-size: 15px;
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+
+    /* Input Fields */
+    input {
+      width: 100%;
+      padding: 15px 18px; /* Larger padding */
+      border: 1px solid #ced4da; /* Subtler border */
+      border-radius: 12px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      outline: none;
+      background-color: #f8f9fa; /* Light input background */
+    }
+
+    input:focus {
+      border-color: #4c66ff;
+      box-shadow: 0 0 0 4px rgba(76, 102, 255, 0.2); /* Stronger focus effect */
+      background-color: white;
+    }
+
+    /* Submit Button */
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      /* 🌟 UPDATED GRADIENT FOR VISUAL APPEAL 🌟 */
+      background: linear-gradient(135deg, #4c66ff 0%, #a24ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      margin-top: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px); /* More noticeable hover lift */
+      box-shadow: 0 15px 30px rgba(76, 102, 255, 0.4);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Helper Text */
+    .helper-text {
+      text-align: center;
+      margin-top: 25px;
+      color: #6c757d;
+      font-size: 15px;
+    }
+
+    .helper-text a {
+      color: #4c66ff;
+      text-decoration: none;
+      font-weight: 700;
+      transition: color 0.2s ease;
+    }
+
+    .helper-text a:hover {
+      text-decoration: underline;
+      color: #3b4ccf;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="toggle-container">
+      <button class="toggle-btn active" onclick="showForm('login')">Login</button>
+      <button class="toggle-btn" onclick="showForm('signup')">Sign Up</button>
+    </div>
+
+    <div class="form-container">
+      <div id="login-form" class="form-wrapper active">
+        <h2>Welcome Back</h2>
+        <form action="/login" method="POST">
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" name="email" placeholder="Enter your email" required>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" name="password" placeholder="Enter your password" required>
+          </div>
+          <button type="submit" class="submit-btn">Login</button>
+        </form>
+        <p class="helper-text">
+          Don't have an account?
+          <a href="#" onclick="showForm('signup'); return false;">Sign up</a>
+        </p>
+      </div>
+
+      <div id="signup-form" class="form-wrapper">
+        <h2>Create Account</h2>
+        <form action="/signup" method="POST">
+          <div class="form-group">
+            <label for="signup-name">Full Name</label>
+            <input type="text" id="signup-name" name="name" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-group">
+            <label for="signup-email">Email</label>
+            <input type="email" id="signup-email" name="email" placeholder="Enter your email" required>
+          </div>
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <input type="password" id="signup-password" name="password" placeholder="Create a password" required>
+          </div>
+          <button type="submit" class="submit-btn">Sign Up</button>
+        </form>
+        <p class="helper-text">
+          Already have an account?
+          <a href="#" onclick="showForm('login'); return false;">Login</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showForm(formType) {
+      const loginForm = document.getElementById('login-form');
+      const signupForm = document.getElementById('signup-form');
+      const toggleBtns = document.querySelectorAll('.toggle-btn');
+
+      if (formType === 'login') {
+        loginForm.classList.add('active');
+        signupForm.classList.remove('active');
+        toggleBtns[0].classList.add('active');
+        toggleBtns[1].classList.remove('active');
+      } else {
+        signupForm.classList.add('active');
+        loginForm.classList.remove('active');
+        toggleBtns[1].classList.add('active');
+        toggleBtns[0].classList.remove('active');
+      }
+    }
+  </script>
+</body>
+</html>
